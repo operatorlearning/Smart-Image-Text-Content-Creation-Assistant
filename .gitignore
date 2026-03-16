@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+
+# Environment
+.env
+!.env.example
+
+# Uploads & cache
+temp_uploads/
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# HuggingFace cache
+.cache/huggingface/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db

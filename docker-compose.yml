@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  # ── FastAPI 后端 ──────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multimodal-api
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      # 挂载模型缓存，避免每次重启重新下载
+      - hf_cache:/app/.cache/huggingface
+      - ./temp_uploads:/app/temp_uploads
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # ── Gradio 前端 ──────────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multimodal-frontend
+    env_file: .env
+    environment:
+      - API_BASE=http://api:8000  # 容器内部通信
+    ports:
+      - "7860:7860"
+    depends_on:
+      api:
+        condition: service_healthy
+    command: python frontend/app.py
+    restart: unless-stopped
+
+volumes:
+  hf_cache:
+    driver: local
