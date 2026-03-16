@@ -184,20 +184,6 @@ curl -X POST http://localhost:8000/api/create/copywriting \
 pytest tests/ -v
 ```
 
-## 实现亮点（简历加分项）
-
-1. **多模态链设计**：Qwen-VL（理解）→ 文案生成 / Stable Diffusion（创作）完整闭环
-2. **流式输出**：图文问答支持 Server-Sent Events，前端实时渲染 token
-3. **异步架构**：FastAPI 全异步，图像生成在独立线程池中运行，不阻塞主事件循环
-4. **模型复用**：T2I 和 I2I pipeline 共享 VAE/UNet 组件，显著降低内存占用
-5. **轻量化部署**：CPU 模式自动开启 `enable_attention_slicing`，无需 GPU 也能运行
-6. **工程规范**：pydantic 数据校验、结构化日志、Docker 容器化、pytest 测试覆盖
-
-## 注意事项
-
-- 首次调用文生图/图生图时，系统会自动从 HuggingFace 下载 SD 模型（约 2-5 GB）
-- CPU 推理较慢（约 3-15 分钟/张），建议配备 NVIDIA GPU 并设置 `SD_DEVICE=cuda`
-- 图文问答和内容创作调用阿里云百炼 API，需保证网络正常
 
 ## License
 
